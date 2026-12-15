@@ -242,6 +242,12 @@ pre {
     margin-top: 22px;
 }
 
+/* The contents panel beside a post or week, in the site's one face. */
+.rheo-stack,
+.rheo-stack * {
+    font-family: var(--font) !important;
+}
+
 /* ============================================
    Components
    ============================================ */
