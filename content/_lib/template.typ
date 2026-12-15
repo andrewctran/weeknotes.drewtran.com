@@ -89,7 +89,7 @@
   if "weeknote" in note.at("tags", default: (:)) {
     // Unlike the week's own page, the minted page holds only the sections,
     // so every level is listed.
-    show: contents.with(separator: idea)
+    show: contents.with(separator: idea, title: note.title)
     doc
   } else {
     doc

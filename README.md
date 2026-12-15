@@ -43,7 +43,7 @@ Run `just new-week`. It creates `content/<YY>w<WW>.typ` for the current ISO week
 ```
 
 - **`keywords`** are the week's tags: the threads that run through it and where it was written. The homepage turns every tag into a filter pill, and the Atom feed uses them as categories.
-- **Every `==` section becomes its own note**, published at `/ideas/26w51-dissertation.html` and tagged with its heading (`dissertation`). A thread can therefore be followed across weeks with search, for example `tags:dissertation`. Rename a heading and its note's URL changes with it.
+- **Every `==` section becomes its own note**, published at `/ideas/26w51-dissertation.html` and shown on the week with its permalink, `[idea:26w51-dissertation]`, as on weeknotes.ohrg.org. Each section is also tagged with its heading (`dissertation`) without the tag being drawn, so a thread can be followed across weeks with search, for example `tags:dissertation`. Rename a heading and its note's URL changes with it.
 - **The week itself** is the note `idea:26w51`, published at `/ideas/26w51.html` (which the homepage links to) and at `/26w51.html` (which the feed links to). Both pages carry a contents panel listing the sections.
 - **Link to another note** with `@idea:26w50-dissertation`.
 

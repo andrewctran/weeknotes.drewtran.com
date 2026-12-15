@@ -242,10 +242,58 @@ pre {
     margin-top: 22px;
 }
 
-/* The contents panel beside a post or week, in the site's one face. */
+/* The contents panel beside a post or week, drawn as one of the site's
+   boxes: a lavender side box with a 1px border, square corners, a bold
+   heading, blue links and muted numbers. Set on `.rheo-stack` and its rookery
+   variant, because the package redeclares its colours on
+   `.rheo-panel-rookery` from rookery's own theme. */
+.rheo-stack,
+.rheo-stack.rheo-panel-rookery {
+    --rheo-panel-accent: var(--box-border);
+    --rheo-panel-rule: var(--box-border);
+    --rheo-panel-rule-width: var(--line);
+    --rheo-panel-title-fg: var(--ink);
+    --rheo-panel-surface: var(--box-side);
+    --rheo-panel-hat-surface: var(--box-side);
+    --rheo-panel-font-size: var(--size);
+    --rheo-contents-accent: var(--link);
+    --rheo-contents-fg: var(--link);
+    --rheo-contents-num-fg: var(--muted);
+    --rheo-contents-rule: var(--box-border);
+    --rheo-contents-fill: rgba(255, 255, 255, 0.7);
+    --rheo-contents-page-fill: rgba(255, 255, 255, 0.7);
+    --rheo-contents-radius: 0;
+}
+
 .rheo-stack,
 .rheo-stack * {
     font-family: var(--font) !important;
+    font-size: var(--size) !important;
+    line-height: var(--leading) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.rheo-stack .rheo-panel-header {
+    background: var(--box-side) !important;
+}
+
+/* One line, like a side box's heading: a long title ends in an ellipsis
+   rather than overflowing the panel's fixed-height heading strip. */
+.rheo-stack .rheo-panel-title {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.rheo-stack .rheo-contents-link a {
+    text-decoration: none;
+}
+
+.rheo-stack .rheo-contents-link a:hover {
+    text-decoration: underline;
 }
 
 /* ============================================
