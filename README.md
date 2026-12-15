@@ -89,3 +89,16 @@ Rheo's built-in source for `@rheo` packages is not GitHub, which is why `rheo.to
 `.github/workflows/deploy.yml` runs `bash build.sh` and publishes `build/html` to GitHub Pages on every push to `main`. It can also be started from the Actions tab. The repository's Pages source must stay set to "GitHub Actions".
 
 DNS for `drewtran.com` is on Cloudflare: `weeknotes` is a `CNAME` to `andrewctran.github.io`, set to DNS only (grey cloud) so GitHub can issue the HTTPS certificate.
+
+### Moving to Cloudflare Pages, if the source should be private
+
+The repository is public because GitHub's free plan serves Pages only from public repositories. **Recommendation:** stay on GitHub Pages while the source has nothing private in it, so all four of Andrew's sites deploy the same way. Move to Cloudflare Pages only if the source needs to be private, for example to keep drafts in the repository or to use a licensed font. Cloudflare Pages is free from a private repository, the DNS is already on Cloudflare, and Lachlan's sites are hosted there.
+
+To move:
+
+1. In the Cloudflare dashboard, go to Workers & Pages, then Create, then Pages, then Connect to Git, and choose `andrewctran/weeknotes.drewtran.com` with production branch `main`.
+2. Set the build command to `bash build.sh` and the output directory to `build/html`. Leave the framework preset as None. Rheo 0.6.4's Linux binary is downloaded by `bin/rheo`, so nothing else needs installing. Python is needed only by `just new-week`, not by the build.
+3. Under the project's Custom domains, add `weeknotes.drewtran.com`. Cloudflare rewrites the `weeknotes` DNS record to point at the Pages project.
+4. Once the Cloudflare deployment serves correctly, delete `.github/workflows/deploy.yml` and `CNAME`, drop the `cp CNAME` line from `build.sh`, turn off Pages in the GitHub repository's settings, and make the repository private.
+
+`build.sh` deletes `build/html` before compiling, so Cloudflare's build cache can't leave stale pages behind.
