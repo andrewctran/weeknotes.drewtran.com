@@ -16,6 +16,14 @@
   label-size: "14px",
 )
 
+// Citations, `@key`, draw from `content/references.bib` (export it from
+// Zotero, or write BibTeX by hand). Typst refuses an empty bibliography, so
+// none is loaded until the file has an entry.
+#let BIB = read("/content/references.bib")
+#let BIBLIOGRAPHY = if BIB.trim() == "" { none } else {
+  arguments(bytes(BIB), style: "chicago-notes")
+}
+
 #let SITE = "Weeknotes"
 #let AUTHOR = "Andrew Tran"
 #let EMAIL = "hi@drewtran.com"
@@ -100,6 +108,15 @@
   show: rookery.with(
     theme: THEME,
     idea-page-template: idea-page,
+    // Footnotes and citations sit in the margin beside the line that cites
+    // them, as on weeknotes.ohrg.org. Under "notes" a citation becomes a
+    // margin note holding its full reference. Below 769px they fall back to
+    // a block under each section.
+    footnotes: "horizontal",
+    citations: "notes",
+    bibliography: BIBLIOGRAPHY,
+    // The margin notes already give each reference in full.
+    display-bibliography: false,
     // The homepage already lists every week.
     index-page: false,
   )

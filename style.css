@@ -333,6 +333,31 @@ pre {
     text-decoration: underline;
 }
 
+/* Footnotes and citations in the margin. A note's marker is the one piece of
+   text smaller than 14px, and it must not open up the line it sits on. As
+   specific as the single-size rule at the end of this file, which it
+   overrides. */
+body [data-rookery] sup.idea-fn-ref,
+body [data-rookery] sup.idea-fn-ref * {
+    font-size: 10px !important;
+    line-height: 0 !important;
+}
+
+/* A note in the margin splits its card into a text column and a gutter, and
+   the card's hat (permalink, tags and date) narrows with it. Let the tags wrap
+   rather than truncate. */
+.idea-tab {
+    flex-wrap: wrap;
+}
+
+.idea-tab > .idea-tag,
+.idea-tab > .idea-label {
+    flex-shrink: 0;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
 /* ============================================
    Components
    ============================================ */
