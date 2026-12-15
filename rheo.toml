@@ -1,0 +1,21 @@
+version = "0.6.4"
+content_dir = "content"
+formats = ["html"]
+
+[spine]
+exclude = ["_lib/**"]
+prelude = "_lib/prelude.typ"
+
+[[html.assets]]
+css_stylesheet = "./style.css"
+
+# Every package is fetched from GitHub. Rookery's GitHub releases stop at
+# core 0.1.0, so core and search 0.2.0 are read from the mirror's git tree,
+# pinned to one commit so a build never changes underneath us.
+[packages.rookery]
+repo = "https://github.com/freecomputinglab/rookery"
+rev = "15fded568bf44462e292214ea5a1075f22a12e3a"
+
+# Overrides rheo's built-in @rheo source, which is not GitHub.
+[packages.rheo]
+releases = "freecomputinglab/rheo-packages"

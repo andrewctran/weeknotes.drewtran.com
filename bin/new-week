@@ -1,0 +1,38 @@
+#!/bin/bash
+# Creates content/<YY>w<WW>.typ for the current ISO week, dated the
+# Sunday that ends it. Refuses to overwrite a week that already exists.
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+read -r YEAR WEEK SUNDAY < <(python3 -I -c '
+import datetime
+today = datetime.date.today()
+year, week, weekday = today.isocalendar()
+sunday = today + datetime.timedelta(days=7 - weekday)
+print(year, week, sunday.isoformat())
+')
+
+NAME="$(printf '%02dw%02d' $((YEAR % 100)) $((10#$WEEK)))"
+FILE="$REPO_DIR/content/$NAME.typ"
+IFS=- read -r Y M D <<<"$SUNDAY"
+
+if [ -e "$FILE" ]; then
+  echo "content/$NAME.typ already exists" >&2
+  exit 1
+fi
+
+cat >"$FILE" <<EOF
+// keywords: the threads that run through this week, and where it was written.
+#set document(
+  title: "Week $((10#$WEEK))",
+  date: datetime(year: $Y, month: $((10#$M)), day: $((10#$D))),
+  keywords: (),
+)
+#show: weeknote.with(<$NAME>)
+
+== Intro
+
+EOF
+
+echo "Created content/$NAME.typ"

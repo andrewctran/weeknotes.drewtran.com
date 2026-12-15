@@ -1,0 +1,363 @@
+/* ============================================
+   Tokens
+   ============================================ */
+
+:root {
+    --font: sans-serif;
+    --size: 14px;
+    --leading: 1.4em;
+
+    --ink: #000;
+    --paper: #fff;
+    --muted: #666;
+    --rule: #ccc;
+    --box-border: #aaa;
+    --box-side: lavender;
+    --box-notice: #f0f0f0;
+    --link: blue;
+
+    --line: 1px;
+    --box-pad-y: 8px;
+    --box-pad-x: 14px;
+    --heading-gap: 8px;
+    --notice-gap: 4px;
+    --paragraph-gap: 1em;
+    --hang: 12px;
+
+    --column: 960px;
+    --column-gap: 26px;
+    --side-gap: 14px;
+}
+
+/* ============================================
+   Base
+   ============================================ */
+
+/* Layered, so that the packages' own layered rules (the search and subscribe
+   dialogs' margins and padding) still beat it: an unlayered rule outranks
+   every layered one, whatever its specificity. */
+@layer reset {
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+ul,
+ol {
+    list-style-type: none;
+}
+
+/* One size for every piece of text: hierarchy comes from weight alone. */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+pre, code, kbd, samp, small, sub, sup {
+    font-family: var(--font);
+    font-size: var(--size);
+    line-height: var(--leading);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+}
+
+/* `body` is the page column: rheo emits the header, the page and the footer
+   as its direct children, with no wrapper to hang the width on. */
+body {
+    color: var(--ink);
+    background-color: var(--paper);
+    max-width: var(--column);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 1em 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+p {
+    padding-top: var(--paragraph-gap);
+}
+
+p:first-of-type {
+    padding-top: 0;
+}
+
+pre {
+    white-space: pre-wrap;
+}
+
+/* ============================================
+   Header and footer
+   ============================================ */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+    padding-bottom: 1em;
+    margin-bottom: 1em;
+    border-bottom: var(--line) solid var(--rule);
+}
+
+.site-title a {
+    color: var(--ink);
+}
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em 1em;
+    margin-top: auto;
+    padding-top: 1em;
+}
+
+/* Search and Subscribe, side by side at the right of the header. */
+.site-actions {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.site-actions .rookery-search-trigger,
+.site-actions .subscribe-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--link);
+    opacity: 1;
+    cursor: pointer;
+}
+
+.site-actions .rookery-search-trigger:hover,
+.site-actions .subscribe-btn:hover {
+    text-decoration: underline;
+}
+
+.site-actions .rookery-search-key {
+    border: var(--line) solid var(--box-border);
+    padding: 0 4px;
+    color: var(--muted);
+}
+
+/* The dialogs keep the page's single type size and flat boxes. */
+:root {
+    --rookery-search-radius: 0;
+    --rookery-search-border: var(--box-border);
+    --rookery-search-selected: var(--box-side);
+    --rookery-search-hover: var(--box-side);
+    --rookery-search-tag-radius: 0;
+    --rookery-search-tag-bg: var(--box-side);
+    --rookery-search-tag-color: var(--ink);
+    --feeds-modal-shadow: none;
+    --feeds-modal-border: var(--box-border);
+    --feeds-modal-accent: var(--box-border);
+    --feeds-modal-hover: var(--box-side);
+    --idea-tag-bg: var(--box-side);
+    --idea-tag-color: var(--ink);
+    --idea-tag-radius: 0;
+}
+
+.subscribe-dialog,
+.subscribe-option {
+    border-radius: 0 !important;
+}
+
+.subscribe-dialog {
+    border: var(--line) solid var(--box-border) !important;
+}
+
+/* The reset also clears the browser's own `margin: auto` that centers a modal
+   dialog. Below 600px the feeds package docks this one to the bottom edge. */
+@media (min-width: 601px) {
+    .subscribe-dialog {
+        margin: auto;
+    }
+}
+
+/* ============================================
+   Weeks
+   ============================================ */
+
+/* The filter box and its pills, above the list of weeks. */
+.idea-window-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1em;
+}
+
+.idea-window-filter-controls input {
+    flex: 1 0 100%;
+    padding: 4px 8px;
+    border: var(--line) solid var(--box-border);
+    border-radius: 0;
+    background: var(--paper);
+}
+
+.idea-window-filter-controls .idea-tag {
+    padding: 0 6px;
+    border: var(--line) solid var(--box-border);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.idea-window-filter-controls .idea-tag[aria-pressed="true"] {
+    background: var(--box-side);
+}
+
+.idea-page-list figure,
+.page-main figure {
+    margin: 0;
+}
+
+/* On a week's own page each section is an idea wrapped in a <figure>, which
+   loses the space rookery puts above a section on its minted page. Without it
+   a section's tag pill sits on the last line of the section before. */
+.idea-box figure:has(> .idea-box) {
+    margin-top: 22px;
+}
+
+/* ============================================
+   Components
+   ============================================ */
+
+.page-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--column-gap);
+    align-items: start;
+}
+
+.page-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--side-gap);
+}
+
+@media (max-width: 700px) {
+    .page-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-side {
+        order: -1;
+    }
+}
+
+.notice,
+.side-box {
+    padding: var(--box-pad-y) var(--box-pad-x);
+    border: var(--line) solid var(--box-border);
+}
+
+.notice {
+    background-color: var(--box-notice);
+}
+
+.notice h4 {
+    margin-bottom: var(--notice-gap);
+}
+
+.notice p {
+    padding-top: 0;
+}
+
+.notice p + p {
+    margin-top: var(--notice-gap);
+}
+
+.side-box {
+    background-color: var(--box-side);
+}
+
+.side-box h4:not(:first-child) {
+    margin-top: var(--heading-gap);
+}
+
+.entity {
+    text-indent: calc(-1 * var(--hang));
+    margin-left: var(--hang);
+}
+
+/* ============================================
+   Style guide (/design.html)
+   ============================================ */
+
+.guide-section {
+    padding-bottom: 1em;
+    margin-bottom: 1em;
+    border-bottom: var(--line) solid var(--rule);
+}
+
+.guide-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.guide-section h2 {
+    margin-bottom: var(--notice-gap);
+}
+
+.guide-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.guide-swatch {
+    display: inline-block;
+    width: 1.4em;
+    height: 1.4em;
+    border: var(--line) solid var(--box-border);
+}
+
+.guide-line {
+    display: inline-block;
+    width: 6em;
+}
+
+.guide-example {
+    margin: var(--notice-gap) 0;
+}
+
+.guide-code {
+    padding: var(--box-pad-y) var(--box-pad-x);
+    border: var(--line) dashed var(--rule);
+    color: var(--muted);
+}
+
+/* ============================================
+   Rookery, for when posts arrive. Its stylesheet loads after this one and
+   sets labels and tags as small as 0.57rem, so the single size is enforced.
+   ============================================ */
+
+body [data-rookery],
+body [data-rookery] * {
+    font-family: var(--font) !important;
+    font-size: var(--size) !important;
+    line-height: var(--leading) !important;
+}
