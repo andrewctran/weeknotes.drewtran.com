@@ -5,6 +5,7 @@
 :root {
     --font: sans-serif;
     --size: 14px;
+    --title-size: 20px;
     --leading: 1.4em;
 
     --ink: #000;
@@ -164,6 +165,7 @@ pre {
 
 /* The dialogs keep the page's single type size and flat boxes. */
 :root {
+    --rookery-search-modal-font-size: var(--size);
     --rookery-search-radius: 0;
     --rookery-search-border: var(--box-border);
     --rookery-search-selected: var(--box-side);
@@ -178,6 +180,26 @@ pre {
     --idea-tag-bg: var(--box-side);
     --idea-tag-color: var(--ink);
     --idea-tag-radius: 0;
+}
+
+/* The search dialog sets its own smaller sizes (9px text, an 8px hint)
+   inside a dialog the single-size rule at the end of this file never reaches.
+   Its results list also gets two fifths of the width; here the list and the
+   preview share it evenly. */
+.rookery-search-modal,
+.rookery-search-modal * {
+    font-family: var(--font) !important;
+    font-size: var(--size) !important;
+    line-height: var(--leading) !important;
+}
+
+.rookery-search-modal .rookery-search-panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+
+/* Results line up with the input and the preview, 14px in from the edge. */
+.rookery-search-modal .rookery-search-row {
+    padding: 6px var(--box-pad-x) !important;
 }
 
 .subscribe-dialog,
@@ -235,12 +257,13 @@ pre {
     margin: 0;
 }
 
-/* A week's sections, on the week's own page (`.week-body`) and on its minted
-   copy (`.idea-page-body`): the heading and its permalink share one line,
-   title first, as `Dissertation [idea:26w51-dissertation]`. Rookery draws the
+/* A week's or a post's sections, on its own page (`.week-body`, `.post-body`)
+   and on its minted copy (`.idea-page-body`): the heading and its permalink share one line,
+   title first, as `Dissertation [idea:26w51-dissertation]`. The same
+   rules are in both sites' stylesheets. Rookery draws the
    permalink as a tab lifted above the heading, with a tick at its corner;
    here it is an ordinary muted span beside it. */
-.week-body .idea-box .idea-box > .idea-head,
+:is(.week-body, .post-body) .idea-box .idea-box > .idea-head,
 .idea-page-body > .idea-box > .idea-head {
     display: flex;
     flex-wrap: wrap;
@@ -248,34 +271,58 @@ pre {
     gap: 0 0.5em;
 }
 
-.week-body .idea-box .idea-box > .idea-head > .idea-tab,
+:is(.week-body, .post-body) .idea-box .idea-box > .idea-head > .idea-tab,
 .idea-page-body > .idea-box > .idea-head > .idea-tab {
     order: 2;
     width: auto;
     margin: 0;
 }
 
-.week-body .idea-box .idea-box > .idea-head > .idea-tab::before,
+:is(.week-body, .post-body) .idea-box .idea-box > .idea-head > .idea-tab::before,
 .idea-page-body > .idea-box > .idea-head > .idea-tab::before {
     display: none;
 }
 
-.week-body .idea-box .idea-box > .idea-head > .idea,
+:is(.week-body, .post-body) .idea-box .idea-box > .idea-head > .idea,
 .idea-page-body > .idea-box > .idea-head > .idea {
     order: 1;
     margin-top: 0;
 }
 
+/* Each section is bracketed: a tick at the middle of its title line, a rule
+   down its left side, and a tick closing it at the bottom, like `[`. The
+   three are background layers in place of rookery's straight rule; the
+   top one sits half a line (0.7em of 1.4em) below the box's top edge. */
+:is(.week-body, .post-body) .idea-box .idea-box,
+.idea-page-body > .idea-box {
+    --bracket-top: calc(var(--leading) / 2);
+    --bracket-tick: 6px;
+    background-image:
+        linear-gradient(var(--box-border), var(--box-border)),
+        linear-gradient(var(--box-border), var(--box-border)),
+        linear-gradient(var(--box-border), var(--box-border)) !important;
+    background-size:
+        var(--line) calc(100% - var(--bracket-top)),
+        var(--bracket-tick) var(--line),
+        var(--bracket-tick) var(--line) !important;
+    background-position:
+        left 0 top var(--bracket-top),
+        left 0 top var(--bracket-top),
+        left 0 bottom 0 !important;
+    background-repeat: no-repeat !important;
+    padding-left: 12px !important;
+}
+
 /* A paragraph's worth of space between sections. On the week's own page
    each section is an idea wrapped in a <figure>; on the minted page it is a
    bare box. */
-.week-body .idea-box figure:has(> .idea-box),
+:is(.week-body, .post-body) .idea-box figure:has(> .idea-box),
 .idea-page-body > .idea-box + div,
 .idea-page-body > .idea-box ~ .idea-box {
     margin-top: var(--paragraph-gap);
 }
 
-.week-body .idea-box figure:has(> .idea-box) {
+:is(.week-body, .post-body) .idea-box figure:has(> .idea-box) {
     padding-top: 0;
 }
 
@@ -356,6 +403,62 @@ body [data-rookery] sup.idea-fn-ref * {
     max-width: none !important;
     overflow: visible !important;
     text-overflow: clip !important;
+}
+
+/* The right rail: the contents panel at the top, sticky, with the margin
+   notes below it. It pins a line's height below the top of the window. */
+:root {
+    --idea-gutter-top: 1em;
+    --idea-gutter-background: var(--paper);
+}
+
+/* A week's or post's title row: the title, then its permalink and tags, with
+   the date at the right end, on one line. On the note's own page the head
+   sits in its first card (`.week-body`, `.post-body`); on its minted copy it
+   is the first block of `.note-layout`.
+
+   The title is the one piece of text on the site larger than 14px: 20px, to
+   head the page. `body` and `[data-rookery]` in each selector outrank the
+   single-size rule at the end of this file. */
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6em;
+    margin-bottom: 0.6em;
+    /* Rookery pads a minted page's head by the rail's whole width, but the
+       head already narrows beside the floated rail, so that counts the rail
+       twice and squeezes the row. Only the gap between text and rail is kept.
+       `!important` because rookery's rule is behind a `:root:has(..)`
+       selector no plain one outranks. */
+    padding-right: var(--idea-sidenote-gap, 1.5rem) !important;
+}
+
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="idea"] {
+    order: 1;
+    margin: 0;
+}
+
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="idea"],
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="idea"] * {
+    font-size: var(--title-size) !important;
+    line-height: 1.3 !important;
+}
+
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="tab"] {
+    order: 2;
+    flex: 1 1 auto;
+    align-items: baseline;
+    width: auto;
+    margin: 0;
+}
+
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="tab"]::before {
+    display: none;
+}
+
+body :is(.note-layout > [data-rookery="head"], .week-body > figure > [data-rookery="box"] > [data-rookery="head"], .post-body > figure > [data-rookery="box"] > [data-rookery="head"]) > [data-rookery="tab"] > [data-rookery="date"] {
+    margin-left: auto;
 }
 
 /* ============================================

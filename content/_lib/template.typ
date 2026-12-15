@@ -1,5 +1,6 @@
 #import "@rookery/core:0.2.0": idea, ideas, rookery
 #import "@rheo/contents-panel:0.2.2": contents
+#import "/content/_lib/weeknote.typ": rail
 #import "@rookery/search:0.2.0": search-modal
 #import "@rheo/feeds:0.1.1": feeds-modal, mail-icon
 
@@ -97,8 +98,11 @@
   if "weeknote" in note.at("tags", default: (:)) {
     // Unlike the week's own page, the minted page holds only the sections,
     // so every level is listed.
-    show: contents.with(separator: idea, title: note.title)
-    doc
+    // In one block with the note, so the rail can float (see `rail`).
+    html.elem("div", attrs: (class: "note-layout"))[
+      #show: contents.with(separator: idea, title: note.title, stack: rail)
+      #doc
+    ]
   } else {
     doc
   }
@@ -117,6 +121,9 @@
     bibliography: BIBLIOGRAPHY,
     // The margin notes already give each reference in full.
     display-bibliography: false,
+    // Every note keeps a right rail, notes or not, because the contents panel
+    // sits in it: without one, text runs under the panel.
+    display-right-gutter: true,
     // The homepage already lists every week.
     index-page: false,
   )
