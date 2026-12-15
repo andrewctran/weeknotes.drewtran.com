@@ -235,11 +235,48 @@ pre {
     margin: 0;
 }
 
-/* On a week's own page each section is an idea wrapped in a <figure>, which
-   loses the space rookery puts above a section on its minted page. Without it
-   a section's tag pill sits on the last line of the section before. */
-.idea-box figure:has(> .idea-box) {
-    margin-top: 22px;
+/* A week's sections, on the week's own page (`.week-body`) and on its minted
+   copy (`.idea-page-body`): the heading and its permalink share one line,
+   title first, as `Dissertation [idea:26w51-dissertation]`. Rookery draws the
+   permalink as a tab lifted above the heading, with a tick at its corner;
+   here it is an ordinary muted span beside it. */
+.week-body .idea-box .idea-box > .idea-head,
+.idea-page-body > .idea-box > .idea-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5em;
+}
+
+.week-body .idea-box .idea-box > .idea-head > .idea-tab,
+.idea-page-body > .idea-box > .idea-head > .idea-tab {
+    order: 2;
+    width: auto;
+    margin: 0;
+}
+
+.week-body .idea-box .idea-box > .idea-head > .idea-tab::before,
+.idea-page-body > .idea-box > .idea-head > .idea-tab::before {
+    display: none;
+}
+
+.week-body .idea-box .idea-box > .idea-head > .idea,
+.idea-page-body > .idea-box > .idea-head > .idea {
+    order: 1;
+    margin-top: 0;
+}
+
+/* A paragraph's worth of space between sections. On the week's own page
+   each section is an idea wrapped in a <figure>; on the minted page it is a
+   bare box. */
+.week-body .idea-box figure:has(> .idea-box),
+.idea-page-body > .idea-box + div,
+.idea-page-body > .idea-box ~ .idea-box {
+    margin-top: var(--paragraph-gap);
+}
+
+.week-body .idea-box figure:has(> .idea-box) {
+    padding-top: 0;
 }
 
 /* The contents panel beside a post or week, drawn as one of the site's
